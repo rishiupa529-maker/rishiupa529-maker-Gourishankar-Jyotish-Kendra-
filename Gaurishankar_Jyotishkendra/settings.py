@@ -38,7 +38,7 @@ if os.getenv('DB_ENGINE') == 'django.db.backends.mysql':
 SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-np094&g(4q^mpqw21+mk+a778!yy!#ec^7*$$17p0vjfwo7vsi')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.getenv('DEBUG', 'False') == 'True'
 
 ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', '').split(',') if os.getenv('ALLOWED_HOSTS') else ['*']
 
@@ -181,6 +181,10 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # Whitenoise for serving static files
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+
+# But use simpler storage for Vercel
+if os.getenv('VERCEL'):
+    STATICFILES_STORAGE = 'whitenoise.storage.CompressedStaticFilesStorage'
 
 MEDIA_URL='/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR,'media')

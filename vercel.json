@@ -12,15 +12,15 @@
   "routes": [
     {
       "src": "/static/(.*)",
-      "dest": "/static/$1"
+      "dest": "/api/index.py"
     },
     {
       "src": "/media/(.*)",
-      "dest": "/media/$1"
+      "dest": "/api/index.py"
     },
     {
       "src": "/(.*)",
-      "dest": "api/index.py"
+      "dest": "/api/index.py"
     }
   ],
   "installCommand": "pip install -r requirements.txt",
