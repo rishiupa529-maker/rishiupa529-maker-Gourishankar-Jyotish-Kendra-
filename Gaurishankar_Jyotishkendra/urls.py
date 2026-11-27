@@ -42,3 +42,8 @@ urlpatterns = [
     path('booking/', views.booking_view, name='booking'),
 
 ]
+
+# Serve static files in development and also in production with Whitenoise
+if settings.DEBUG:
+    urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
