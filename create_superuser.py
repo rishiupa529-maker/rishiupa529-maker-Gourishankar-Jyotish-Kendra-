@@ -5,6 +5,12 @@ import django
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'Gaurishankar_Jyotishkendra.settings')
 django.setup()
 
+# Ensure database directory exists
+if os.getenv('RENDER'):
+    db_dir = os.getenv('RENDER_DISK_MOUNT_PATH', '/app/data')
+    os.makedirs(db_dir, exist_ok=True)
+    print(f'Database directory ensured: {db_dir}')
+
 from django.contrib.auth import get_user_model
 
 User = get_user_model()

@@ -8,7 +8,7 @@ services:
       - key: DJANGO_SETTINGS_MODULE
         value: Gaurishankar_Jyotishkendra.settings
       - key: DEBUG
-        value: False
+        value: True
       - key: SECRET_KEY
         generateValue: true
       - key: PYTHON_VERSION
@@ -23,6 +23,8 @@ services:
         value: avinash
       - key: RENDER_DISK_MOUNT_PATH
         value: /app/data
+      - key: CSRF_TRUSTED_ORIGINS
+        value: https://.onrender.com,http://.onrender.com
     region: oregon
     disk:
       name: data

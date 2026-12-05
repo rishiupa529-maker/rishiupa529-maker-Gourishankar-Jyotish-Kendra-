@@ -74,6 +74,11 @@ if os.getenv('RENDER'):
     render_url = os.getenv('RENDER_EXTERNAL_URL')
     if render_url and render_url not in CSRF_TRUSTED_ORIGINS:
         CSRF_TRUSTED_ORIGINS.append(render_url)
+    # Allow all .onrender.com domains
+    if 'https://.onrender.com' not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append('https://.onrender.com')
+    if 'http://.onrender.com' not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append('http://.onrender.com')
 
 
 # Application definition
@@ -226,6 +231,12 @@ WHITENOISE_AUTOREFRESH = True
 SESSION_ENGINE = 'django.contrib.sessions.backends.db'
 SESSION_COOKIE_AGE = 1209600  # 2 weeks
 SESSION_SAVE_EVERY_REQUEST = True
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = 'Lax'
+
+# CSRF Configuration
+CSRF_COOKIE_HTTPONLY = True
+CSRF_COOKIE_SAMESITE = 'Lax'
 
 # Security settings for production (disabled temporarily for debugging)
 if not DEBUG:
