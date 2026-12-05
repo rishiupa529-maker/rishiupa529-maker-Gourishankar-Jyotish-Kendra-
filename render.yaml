@@ -2,23 +2,21 @@ services:
   - type: web
     name: gaurishankar-jyotishkendra
     runtime: python
-    buildCommand: pip install -r requirements.txt && python manage.py migrate && python manage.py collectstatic --noinput && python create_superuser.py
-    startCommand: gunicorn Gaurishankar_Jyotishkendra.wsgi:application --bind 0.0.0.0:$PORT --log-level debug --access-logfile -
+    buildCommand: pip install -r requirements.txt && python manage.py migrate --noinput && python manage.py collectstatic --noinput && python create_superuser.py
+    startCommand: gunicorn Gaurishankar_Jyotishkendra.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120 --log-level info --access-logfile -
     envVars:
       - key: DJANGO_SETTINGS_MODULE
         value: Gaurishankar_Jyotishkendra.settings
       - key: DEBUG
-        value: True
+        value: "True"
       - key: RENDER
-        value: true
+        value: "true"
       - key: SECRET_KEY
         generateValue: true
       - key: PYTHON_VERSION
-        value: 3.9.0
+        value: 3.11.7
       - key: ALLOWED_HOSTS
-        value: *
-      - key: PORT
-        value: 10000
+        value: "*"
       - key: DJANGO_SUPERUSER_USERNAME
         value: avinash
       - key: DJANGO_SUPERUSER_PASSWORD
