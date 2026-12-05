@@ -144,10 +144,16 @@ if os.getenv('DB_ENGINE'):
     }
 else:
     # Use file-based SQLite for local development
+    # For Render, use the mounted disk path if available
+    if os.getenv('RENDER'):
+        database_path = os.path.join(os.getenv('RENDER_DISK_MOUNT_PATH', '/app/data'), 'db.sqlite3')
+    else:
+        database_path = BASE_DIR / 'db.sqlite3'
+
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': BASE_DIR / 'db.sqlite3',
+            'NAME': database_path,
         }
     }
 

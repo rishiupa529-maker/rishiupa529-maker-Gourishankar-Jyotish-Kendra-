@@ -3,7 +3,7 @@ services:
     name: gaurishankar-jyotishkendra
     runtime: python
     buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
-    startCommand: gunicorn Gaurishankar_Jyotishkendra.wsgi:application --bind 0.0.0.0:$PORT
+    startCommand: python manage.py migrate && python create_superuser.py && gunicorn Gaurishankar_Jyotishkendra.wsgi:application --bind 0.0.0.0:$PORT
     envVars:
       - key: DJANGO_SETTINGS_MODULE
         value: Gaurishankar_Jyotishkendra.settings
@@ -17,4 +17,12 @@ services:
         value: *
       - key: PORT
         value: 10000
+      - key: DJANGO_SUPERUSER_USERNAME
+        value: avinash
+      - key: DJANGO_SUPERUSER_PASSWORD
+        value: avinash
     region: oregon
+    disk:
+      name: data
+      mountPath: /app/data
+      sizeGB: 1
