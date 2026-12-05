@@ -286,16 +286,29 @@
         width: 100%;
         background: var(--bg-card);
         padding: 20px;
-        z-index: 999;
+        z-index: 1001;
         border-bottom: var(--border-gold);
         flex-direction: column;
         gap: 0;
         max-height: calc(100vh - 70px);
         overflow-y: auto;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     }
 
     .mobile-nav.active {
         display: flex;
+        animation: slideDown 0.3s ease;
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
     }
 
     .mobile-nav a {
@@ -311,6 +324,7 @@
     .mobile-nav a:hover {
         color: var(--gold-primary);
         padding-left: 10px;
+        background: rgba(244, 206, 106, 0.1);
     }
 
     .mobile-nav a:last-child {
@@ -1255,13 +1269,14 @@
     document.addEventListener('DOMContentLoaded', function() {
         const mobileMenuBtn = document.getElementById('mobileToggle');
         const mobileNav = document.getElementById('mobileNav');
-        
+
         if (mobileMenuBtn && mobileNav) {
-            mobileMenuBtn.addEventListener('click', function() {
+            mobileMenuBtn.addEventListener('click', function(e) {
+                e.preventDefault();
                 mobileNav.classList.toggle('active');
             });
         }
-        
+
         // Close mobile menu when clicking on a link
         const mobileNavLinks = document.querySelectorAll('.mobile-nav a');
         mobileNavLinks.forEach(link => {
@@ -1270,6 +1285,15 @@
                     mobileNav.classList.remove('active');
                 }
             });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+            if (mobileNav && mobileMenuBtn) {
+                if (!mobileNav.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                    mobileNav.classList.remove('active');
+                }
+            }
         });
         
         // Smooth scrolling for anchor links
