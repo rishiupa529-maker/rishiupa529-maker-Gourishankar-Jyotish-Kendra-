@@ -163,11 +163,8 @@ else:
     # For Render, use the mounted disk path if available
     if os.getenv('RENDER'):
         disk_mount_path = os.getenv('RENDER_DISK_MOUNT_PATH', '/app/data')
-        # Ensure the directory exists
-        try:
-            os.makedirs(disk_mount_path, exist_ok=True)
-        except Exception as e:
-            print(f"Warning: Could not create database directory: {e}")
+        # Don't try to create the mount path - it's already mounted by Render
+        # Only ensure the database file path is valid
         database_path = os.path.join(disk_mount_path, 'db.sqlite3')
     else:
         database_path = BASE_DIR / 'db.sqlite3'
@@ -249,10 +246,10 @@ WHITENOISE_AUTOREFRESH = True
 if os.getenv('RENDER'):
     SESSION_ENGINE = 'django.contrib.sessions.backends.file'
     disk_mount_path = os.getenv('RENDER_DISK_MOUNT_PATH', '/app/data')
-    # Ensure parent directory exists first
+    # Don't try to create the mount path - it's already mounted by Render
+    # Only create the sessions subdirectory
+    SESSION_FILE_PATH = os.path.join(disk_mount_path, 'sessions')
     try:
-        os.makedirs(disk_mount_path, exist_ok=True)
-        SESSION_FILE_PATH = os.path.join(disk_mount_path, 'sessions')
         os.makedirs(SESSION_FILE_PATH, exist_ok=True)
     except Exception as e:
         # Fallback to db sessions if file path creation fails

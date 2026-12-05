@@ -10,7 +10,7 @@ echo "ALLOWED_HOSTS=${ALLOWED_HOSTS}"
 # Ensure directories exist
 if [ "$RENDER" = "true" ]; then
     echo "Setting up Render directories..."
-    mkdir -p /app/data
+    # /app/data is already mounted by Render, only create subdirectories
     mkdir -p /app/data/sessions
     echo "Directories created successfully"
 fi
