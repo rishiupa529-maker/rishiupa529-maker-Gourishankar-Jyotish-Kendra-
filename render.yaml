@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: gaurishankar-jyotishkendra
+    runtime: python
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    startCommand: gunicorn Gaurishankar_Jyotishkendra.wsgi:application
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: Gaurishankar_Jyotishkendra.settings
+      - key: DEBUG
+        value: False
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: 3.9.0
