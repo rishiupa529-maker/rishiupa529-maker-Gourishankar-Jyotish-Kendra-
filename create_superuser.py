@@ -5,17 +5,6 @@ import django
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'Gaurishankar_Jyotishkendra.settings')
 django.setup()
 
-# Ensure database directory exists
-if os.getenv('RENDER'):
-    db_dir = os.getenv('RENDER_DISK_MOUNT_PATH', '/app/data')
-    # /app/data is already mounted by Render, only create subdirectories
-    sessions_dir = os.path.join(db_dir, 'sessions')
-    try:
-        os.makedirs(sessions_dir, exist_ok=True)
-        print(f'Sessions directory ensured: {sessions_dir}')
-    except Exception as e:
-        print(f'Warning: Could not create sessions directory: {e}')
-
 from django.contrib.auth import get_user_model
 
 User = get_user_model()

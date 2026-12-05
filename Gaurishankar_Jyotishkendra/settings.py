@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 from pathlib import Path
 import os
 from dotenv import load_dotenv
+import dj_database_url
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -140,8 +141,17 @@ WSGI_APPLICATION = 'Gaurishankar_Jyotishkendra.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
+# Use DATABASE_URL if available (Render, Vercel, etc.)
+if os.getenv('DATABASE_URL'):
+    DATABASES = {
+        'default': dj_database_url.config(
+            default=os.getenv('DATABASE_URL'),
+            conn_max_age=60,
+            conn_health_checks=True,
+        )
+    }
 # Use MySQL for production if credentials are provided
-if os.getenv('DB_ENGINE'):
+elif os.getenv('DB_ENGINE'):
     DATABASES = {
         'default': {
             'ENGINE': os.getenv('DB_ENGINE'),
@@ -160,15 +170,7 @@ if os.getenv('DB_ENGINE'):
     }
 else:
     # Use file-based SQLite for local development
-    # For Render, use the mounted disk path if available
-    if os.getenv('RENDER'):
-        disk_mount_path = os.getenv('RENDER_DISK_MOUNT_PATH', '/app/data')
-        # Don't try to create the mount path - it's already mounted by Render
-        # Only ensure the database file path is valid
-        database_path = os.path.join(disk_mount_path, 'db.sqlite3')
-    else:
-        database_path = BASE_DIR / 'db.sqlite3'
-
+    database_path = BASE_DIR / 'db.sqlite3'
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
@@ -242,22 +244,7 @@ WHITENOISE_USE_FINDERS = True
 WHITENOISE_AUTOREFRESH = True
 
 # Session Configuration
-# Use file-based sessions for Render to avoid database issues
-if os.getenv('RENDER'):
-    SESSION_ENGINE = 'django.contrib.sessions.backends.file'
-    disk_mount_path = os.getenv('RENDER_DISK_MOUNT_PATH', '/app/data')
-    # Don't try to create the mount path - it's already mounted by Render
-    # Only create the sessions subdirectory
-    SESSION_FILE_PATH = os.path.join(disk_mount_path, 'sessions')
-    try:
-        os.makedirs(SESSION_FILE_PATH, exist_ok=True)
-    except Exception as e:
-        # Fallback to db sessions if file path creation fails
-        print(f"Warning: Could not create session directory: {e}")
-        SESSION_ENGINE = 'django.contrib.sessions.backends.db'
-        SESSION_FILE_PATH = None
-else:
-    SESSION_ENGINE = 'django.contrib.sessions.backends.db'
+SESSION_ENGINE = 'django.contrib.sessions.backends.db'
 
 SESSION_COOKIE_AGE = 1209600  # 2 weeks
 SESSION_SAVE_EVERY_REQUEST = True

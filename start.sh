@@ -6,14 +6,7 @@ echo "Environment check:"
 echo "RENDER=${RENDER}"
 echo "DEBUG=${DEBUG}"
 echo "ALLOWED_HOSTS=${ALLOWED_HOSTS}"
-
-# Ensure directories exist
-if [ "$RENDER" = "true" ]; then
-    echo "Setting up Render directories..."
-    # /app/data is already mounted by Render, only create subdirectories
-    mkdir -p /app/data/sessions
-    echo "Directories created successfully"
-fi
+echo "DATABASE_URL=${DATABASE_URL}"
 
 # Run migrations
 echo "Running migrations..."
