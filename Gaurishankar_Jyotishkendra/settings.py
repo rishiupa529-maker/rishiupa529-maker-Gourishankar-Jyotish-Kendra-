@@ -50,6 +50,14 @@ if os.getenv('VERCEL'):
     # Allow all .vercel.app domains
     ALLOWED_HOSTS.append('.vercel.app')
 
+# Add Render domain if deployed on Render
+if os.getenv('RENDER'):
+    render_url = os.getenv('RENDER_EXTERNAL_URL', '').replace('https://', '').replace('http://', '')
+    if render_url and render_url not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(render_url)
+    # Allow all .onrender.com domains
+    ALLOWED_HOSTS.append('.onrender.com')
+
 # CSRF Trusted Origins
 CSRF_TRUSTED_ORIGINS = os.getenv('CSRF_TRUSTED_ORIGINS', '').split(',') if os.getenv('CSRF_TRUSTED_ORIGINS') else []
 
@@ -60,6 +68,12 @@ if os.getenv('VERCEL'):
         https_url = f"https://{vercel_url}"
         if https_url not in CSRF_TRUSTED_ORIGINS:
             CSRF_TRUSTED_ORIGINS.append(https_url)
+
+# Add Render URL to CSRF trusted origins if deployed on Render
+if os.getenv('RENDER'):
+    render_url = os.getenv('RENDER_EXTERNAL_URL')
+    if render_url and render_url not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(render_url)
 
 
 # Application definition
@@ -182,8 +196,8 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 # Whitenoise for serving static files
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
-# But use simpler storage for Vercel
-if os.getenv('VERCEL'):
+# But use simpler storage for Vercel and Render (serverless environments)
+if os.getenv('VERCEL') or os.getenv('RENDER'):
     STATICFILES_STORAGE = 'whitenoise.storage.CompressedStaticFilesStorage'
 
 MEDIA_URL='/media/'

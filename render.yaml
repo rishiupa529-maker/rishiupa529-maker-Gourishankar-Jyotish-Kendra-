@@ -3,7 +3,7 @@ services:
     name: gaurishankar-jyotishkendra
     runtime: python
     buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
-    startCommand: gunicorn Gaurishankar_Jyotishkendra.wsgi:application
+    startCommand: gunicorn Gaurishankar_Jyotishkendra.wsgi:application --bind 0.0.0.0:$PORT
     envVars:
       - key: DJANGO_SETTINGS_MODULE
         value: Gaurishankar_Jyotishkendra.settings
@@ -13,3 +13,8 @@ services:
         generateValue: true
       - key: PYTHON_VERSION
         value: 3.9.0
+      - key: ALLOWED_HOSTS
+        value: *
+      - key: PORT
+        value: 10000
+    region: oregon
