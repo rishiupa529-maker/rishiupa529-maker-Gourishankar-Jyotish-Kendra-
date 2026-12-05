@@ -2,8 +2,8 @@ services:
   - type: web
     name: gaurishankar-jyotishkendra
     runtime: python
-    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
-    startCommand: python manage.py migrate && python create_superuser.py && gunicorn Gaurishankar_Jyotishkendra.wsgi:application --bind 0.0.0.0:$PORT
+    buildCommand: pip install -r requirements.txt && python manage.py migrate && python manage.py collectstatic --noinput && python create_superuser.py
+    startCommand: gunicorn Gaurishankar_Jyotishkendra.wsgi:application --bind 0.0.0.0:$PORT
     envVars:
       - key: DJANGO_SETTINGS_MODULE
         value: Gaurishankar_Jyotishkendra.settings
@@ -21,6 +21,8 @@ services:
         value: avinash
       - key: DJANGO_SUPERUSER_PASSWORD
         value: avinash
+      - key: RENDER_DISK_MOUNT_PATH
+        value: /app/data
     region: oregon
     disk:
       name: data
