@@ -61,6 +61,17 @@ if os.getenv('RENDER'):
 # CSRF Trusted Origins
 CSRF_TRUSTED_ORIGINS = os.getenv('CSRF_TRUSTED_ORIGINS', '').split(',') if os.getenv('CSRF_TRUSTED_ORIGINS') else []
 
+# Add localhost for development
+if DEBUG:
+    localhost_origins = [
+        'http://127.0.0.1:8000',
+        'http://localhost:8000',
+        'http://127.0.0.1:50837',  # Browser preview port
+    ]
+    for origin in localhost_origins:
+        if origin not in CSRF_TRUSTED_ORIGINS:
+            CSRF_TRUSTED_ORIGINS.append(origin)
+
 # Add Vercel URL to CSRF trusted origins if deployed on Vercel
 if os.getenv('VERCEL'):
     vercel_url = os.getenv('VERCEL_URL')
@@ -151,7 +162,13 @@ else:
     # Use file-based SQLite for local development
     # For Render, use the mounted disk path if available
     if os.getenv('RENDER'):
-        database_path = os.path.join(os.getenv('RENDER_DISK_MOUNT_PATH', '/app/data'), 'db.sqlite3')
+        disk_mount_path = os.getenv('RENDER_DISK_MOUNT_PATH', '/app/data')
+        # Ensure the directory exists
+        try:
+            os.makedirs(disk_mount_path, exist_ok=True)
+        except Exception as e:
+            print(f"Warning: Could not create database directory: {e}")
+        database_path = os.path.join(disk_mount_path, 'db.sqlite3')
     else:
         database_path = BASE_DIR / 'db.sqlite3'
 
@@ -228,7 +245,23 @@ WHITENOISE_USE_FINDERS = True
 WHITENOISE_AUTOREFRESH = True
 
 # Session Configuration
-SESSION_ENGINE = 'django.contrib.sessions.backends.db'
+# Use file-based sessions for Render to avoid database issues
+if os.getenv('RENDER'):
+    SESSION_ENGINE = 'django.contrib.sessions.backends.file'
+    disk_mount_path = os.getenv('RENDER_DISK_MOUNT_PATH', '/app/data')
+    # Ensure parent directory exists first
+    try:
+        os.makedirs(disk_mount_path, exist_ok=True)
+        SESSION_FILE_PATH = os.path.join(disk_mount_path, 'sessions')
+        os.makedirs(SESSION_FILE_PATH, exist_ok=True)
+    except Exception as e:
+        # Fallback to db sessions if file path creation fails
+        print(f"Warning: Could not create session directory: {e}")
+        SESSION_ENGINE = 'django.contrib.sessions.backends.db'
+        SESSION_FILE_PATH = None
+else:
+    SESSION_ENGINE = 'django.contrib.sessions.backends.db'
+
 SESSION_COOKIE_AGE = 1209600  # 2 weeks
 SESSION_SAVE_EVERY_REQUEST = True
 SESSION_COOKIE_HTTPONLY = True
@@ -248,4 +281,26 @@ if not DEBUG:
     SECURE_BROWSER_XSS_FILTER = True
     SECURE_CONTENT_TYPE_NOSNIFF = True
     X_FRAME_OPTIONS = 'DENY'
+
+# Logging configuration
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+        },
+    },
+    'root': {
+        'handlers': ['console'],
+        'level': 'INFO',
+    },
+    'loggers': {
+        'django': {
+            'handlers': ['console'],
+            'level': 'INFO',
+            'propagate': False,
+        },
+    },
+}
 
