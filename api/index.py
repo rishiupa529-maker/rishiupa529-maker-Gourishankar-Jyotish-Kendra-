@@ -13,6 +13,17 @@ os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'Gaurishankar_Jyotishkendra.sett
 import django
 django.setup()
 
+# Run migrations on startup (only if DATABASE_URL is set)
+if os.getenv('DATABASE_URL'):
+    from django.core.management import call_command
+    try:
+        call_command('migrate', '--noinput', verbosity=0)
+    except Exception as e:
+        # Log the error but don't fail the startup
+        import logging
+        logger = logging.getLogger(__name__)
+        logger.error(f"Migration failed: {e}")
+
 # Import WSGI application
 from Gaurishankar_Jyotishkendra.wsgi import application
 
