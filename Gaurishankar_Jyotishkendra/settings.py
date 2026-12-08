@@ -150,6 +150,7 @@ if os.getenv('DATABASE_URL'):
             conn_health_checks=True,
         )
     }
+    print("Using PostgreSQL database from DATABASE_URL")
 # Use MySQL for production if credentials are provided
 elif os.getenv('DB_ENGINE'):
     DATABASES = {
@@ -168,6 +169,7 @@ elif os.getenv('DB_ENGINE'):
             },
         }
     }
+    print("Using MySQL database")
 else:
     # Use file-based SQLite for local development
     database_path = BASE_DIR / 'db.sqlite3'
@@ -177,6 +179,7 @@ else:
             'NAME': database_path,
         }
     }
+    print("Using SQLite database for development")
 
 
 # Password validation
