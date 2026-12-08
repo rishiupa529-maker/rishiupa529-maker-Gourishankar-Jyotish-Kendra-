@@ -7,13 +7,20 @@ echo "DEBUG=${DEBUG}"
 echo "ALLOWED_HOSTS=${ALLOWED_HOSTS}"
 echo "DATABASE_URL=${DATABASE_URL}"
 
-# Run migrations
-echo "Running migrations..."
-python manage.py migrate --noinput || echo "Migration failed, continuing..."
+# Check if DATABASE_URL is set
+if [ -z "$DATABASE_URL" ]; then
+    echo "WARNING: DATABASE_URL is not set. Using SQLite for development."
+else
+    echo "DATABASE_URL is set. Using PostgreSQL database."
+fi
 
-# Collect static files
-echo "Collecting static files..."
-python manage.py collectstatic --noinput --clear || echo "Collectstatic failed, continuing..."
+# Run migrations (this is critical - must succeed)
+echo "Running migrations..."
+python manage.py migrate --noinput
+if [ $? -ne 0 ]; then
+    echo "ERROR: Migration failed. Cannot start application."
+    exit 1
+fi
 
 # Create superuser
 echo "Creating superuser..."

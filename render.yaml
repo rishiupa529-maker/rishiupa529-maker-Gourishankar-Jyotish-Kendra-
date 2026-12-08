@@ -2,7 +2,7 @@ services:
   - type: web
     name: gaurishankar-jyotishkendra
     runtime: python
-    buildCommand: pip install -r requirements.txt
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
     startCommand: bash start.sh
     envVars:
       - key: DJANGO_SETTINGS_MODULE
