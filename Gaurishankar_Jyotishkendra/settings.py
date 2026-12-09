@@ -143,14 +143,26 @@ WSGI_APPLICATION = 'Gaurishankar_Jyotishkendra.wsgi.application'
 
 # Use DATABASE_URL if available (Render, Vercel, etc.)
 if os.getenv('DATABASE_URL'):
-    DATABASES = {
-        'default': dj_database_url.config(
-            default=os.getenv('DATABASE_URL'),
-            conn_max_age=60,
-            conn_health_checks=True,
-        )
-    }
-    print("Using PostgreSQL database from DATABASE_URL")
+    try:
+        DATABASES = {
+            'default': dj_database_url.config(
+                default=os.getenv('DATABASE_URL'),
+                conn_max_age=60,
+                conn_health_checks=True,
+                ssl_require=True,
+            )
+        }
+        print("Using PostgreSQL database from DATABASE_URL")
+    except Exception as e:
+        print(f"Error configuring DATABASE_URL: {e}")
+        print("Falling back to SQLite")
+        database_path = BASE_DIR / 'db.sqlite3'
+        DATABASES = {
+            'default': {
+                'ENGINE': 'django.db.backends.sqlite3',
+                'NAME': database_path,
+            }
+        }
 # Use MySQL for production if credentials are provided
 elif os.getenv('DB_ENGINE'):
     DATABASES = {
