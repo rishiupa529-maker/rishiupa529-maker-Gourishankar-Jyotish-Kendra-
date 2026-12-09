@@ -15,21 +15,33 @@
    git push
    ```
 
-2. **Create PostgreSQL Database on Render**
+2. **Create PostgreSQL Database on Render (IMPORTANT - Do this first!)**
    - Go to Render Dashboard
    - Click "New" -> "PostgreSQL"
-   - Name: `gaurishankar-db`
+   - Name: `gaurishankar-db` (must match render.yaml)
    - Plan: Free (or paid for production)
    - Region: Oregon (or your preferred region)
+   - Database Name: `gaurishankar_db` (or leave default)
+   - User: `avnadmin` (or leave default)
    - Click "Create Database"
+   - ⚠️ **Wait for the database to be fully deployed before proceeding!**
 
-3. **Deploy Django Application**
+3. **Deploy Django Application using render.yaml**
    - Go to Render Dashboard
+   - Click "New" -> "Blueprint"
+   - Connect your Git repository
+   - Select the repository with this project
+   - Render will automatically detect the `render.yaml` file
+   - Review the configuration (it should show both web service and database)
+   - Click "Create Blueprint"
+   - This will deploy both the web service and database together
+
+   **OR manually deploy the web service:**
    - Click "New" -> "Web Service"
    - Connect your Git repository
    - Name: `gaurishankar-jyotishkendra`
    - Runtime: Python
-   - Build Command: `pip install -r requirements.txt`
+   - Build Command: `pip install -r requirements.txt && python manage.py collectstatic --noinput`
    - Start Command: `bash start.sh`
    - Region: Oregon (same as database)
 
@@ -43,14 +55,24 @@
    - `ALLOWED_HOSTS` = `.onrender.com`
    - `DATABASE_URL` = (auto-connected to PostgreSQL database)
 
+   **Important:** If deploying manually (not using Blueprint), you must:
+   - In the web service settings, go to "Environment"
+   - Add a new environment variable `DATABASE_URL`
+   - Set its value to "Connect to database" and select your PostgreSQL database
+
 5. **Add Superuser Credentials**
    - `DJANGO_SUPERUSER_USERNAME` = `avinash`
    - `DJANGO_SUPERUSER_PASSWORD` = `avinash`
    - ⚠️ **Change these to secure values in production!**
 
 6. **Deploy**
-   - Click "Create Web Service"
+   - Click "Create Web Service" (if not using Blueprint)
    - Wait for the build to complete
+   - Check the logs to ensure:
+     - "DATABASE_URL is set. Using PostgreSQL database."
+     - "Database is ready!"
+     - "Running migrations..."
+     - "Migrations applied successfully"
    - Your app will be available at: `https://gaurishankar-jyotishkendra.onrender.com`
 
 ### Access Admin Panel
@@ -63,10 +85,13 @@ After deployment:
 
 ### Troubleshooting
 
-**Database Connection Error**
-- Ensure the PostgreSQL database is running
-- Check that `DATABASE_URL` is correctly set in environment variables
-- Verify the database region matches the web service region
+**Database Connection Error / Admin Panel 500 Error**
+- ✅ Ensure the PostgreSQL database is created first (before web service)
+- ✅ Check that `DATABASE_URL` is set in environment variables
+- ✅ Verify the database region matches the web service region
+- ✅ Check deployment logs for "Using PostgreSQL database from DATABASE_URL"
+- ✅ If you see "Using SQLite database for development", DATABASE_URL is not set
+- ✅ The startup script now waits up to 2.5 minutes for database to be ready
 
 **Static Files Not Loading**
 - The `start.sh` script runs `collectstatic` automatically
@@ -74,7 +99,13 @@ After deployment:
 
 **Migration Errors**
 - The `start.sh` script runs migrations automatically
-- If errors occur, check the deployment logs
+- The script will fail if migrations don't succeed
+- Check logs for "Migration failed" errors
+
+**Service Keeps Restarting**
+- Check the logs for specific error messages
+- Common issues: Database not ready, migration failures, missing environment variables
+- The startup script now has better error messages to help debug
 
 ## Deploy to Vercel
 
