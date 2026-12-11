@@ -1,5 +1,6 @@
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, re_path
+from django.views.static import serve
 from Gaurishankar_Jyotishkendra import views
 from django.conf import settings
 from django.conf.urls.static import static
@@ -46,4 +47,9 @@ urlpatterns = [
 # Serve static files in development and also in production with Whitenoise
 if settings.DEBUG:
     urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+# Serve media files (blog images, uploads) in all environments.
+# NOTE: On Render the filesystem is ephemeral - uploads are lost on redeploy.
+urlpatterns += [
+    re_path(r'^media/(?P<path>.*)$', serve, {'document_root': settings.MEDIA_ROOT}),
+]
