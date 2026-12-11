@@ -52,3 +52,5 @@ Thumbs.db
 *.pem
 *.key
 secrets.txt
+# Aiven project CA certificate is public - safe to commit
+!certs/ca.pem

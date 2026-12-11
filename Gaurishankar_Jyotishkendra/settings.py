@@ -172,8 +172,11 @@ elif all(os.getenv(k) for k in ('DB_ENGINE', 'DB_NAME', 'DB_USER', 'DB_PASSWORD'
         },
     }
     if DATABASES['default']['ENGINE'] == 'django.db.backends.mysql':
-        # Aiven MySQL requires SSL
-        DATABASES['default']['OPTIONS']['ssl'] = {'ca': ''}
+        # Aiven MySQL requires SSL with the project CA certificate
+        ca_path = BASE_DIR / 'certs' / 'ca.pem'
+        DATABASES['default']['OPTIONS']['ssl'] = {
+            'ca': str(ca_path) if ca_path.exists() else '',
+        }
     print(f"Using {DATABASES['default']['ENGINE']} database from DB_* env vars")
 
 # 3) Local development fallback - SQLite file
