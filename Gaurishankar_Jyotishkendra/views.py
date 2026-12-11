@@ -1,9 +1,9 @@
 from django.http import HttpResponse
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
-from booking.forms import BookingForm 
+from booking.forms import BookingForm
 
-
+from blog.models import Blog, Category
 
 
 def home(request):
@@ -21,87 +21,67 @@ def service(request):
 def gallery(request):
     return render(request, 'gallery.html')
 
+
 def contact(request):
     return render(request, 'contact.html')
 
 
-from django.shortcuts import render, get_object_or_404
-from django.db.models import Q
-
-from blog.models import Blog, Category
-
-
 def blog_list(request):
-    """
-    Show all published blogs
-    """
-    # For now, return empty data to avoid database connection issues
-    # TODO: Re-enable database queries once MySQL connection is stable
+    """Show all published blogs"""
+    blogs = Blog.objects.filter(status='published').select_related('author', 'category')
+    featured_blogs = blogs.filter(is_featured=True)[:3]
     context = {
-        'blogs': [],
-        'categories': [],
-        'featured_blogs': [],
+        'blogs': blogs,
+        'categories': Category.objects.all(),
+        'featured_blogs': featured_blogs,
     }
-
-    return render(
-        request,
-        'blog_list.html',
-        context
-    )
+    return render(request, 'blog_list.html', context)
 
 
 def blog_detail(request, slug):
-    """
-    Show single blog
-    """
-    # For now, return empty data to avoid database connection issues
-    # TODO: Re-enable database queries once MySQL connection is stable
-    context = {
-        'blog': None,
-        'related_blogs': [],
-    }
-
-    return render(
-        request,
-        'blog_detail.html',
-        context
+    """Show single published blog"""
+    blog = get_object_or_404(Blog, slug=slug, status='published')
+    Blog.objects.filter(pk=blog.pk).update(views=blog.views + 1)
+    related_blogs = (
+        Blog.objects.filter(status='published')
+        .exclude(pk=blog.pk)
+        .select_related('author', 'category')[:3]
     )
+    context = {
+        'blog': blog,
+        'related_blogs': related_blogs,
+    }
+    return render(request, 'blog_detail.html', context)
 
 
 def category_blogs(request, slug):
-    """
-    Show blogs according to category
-    """
-    # For now, return empty data to avoid database connection issues
-    # TODO: Re-enable database queries once MySQL connection is stable
-    context = {
-        'category': None,
-        'blogs': [],
-        'categories': [],
-    }
-
-    return render(
-        request,
-        'category_blogs.html',
-        context
+    """Show published blogs of a category"""
+    category = get_object_or_404(Category, slug=slug)
+    blogs = (
+        Blog.objects.filter(status='published', category=category)
+        .select_related('author', 'category')
     )
+    context = {
+        'category': category,
+        'blogs': blogs,
+        'categories': Category.objects.all(),
+    }
+    return render(request, 'category_blogs.html', context)
 
 
 def featured_blogs(request):
-    """
-    Show only featured blogs
-    """
-    # For now, return empty data to avoid database connection issues
-    # TODO: Re-enable database queries once MySQL connection is stable
-    context = {
-        'blogs': [],
-    }
-
-    return render(
-        request,
-        'blog_list.html',
-        context
+    """Show only featured published blogs"""
+    blogs = (
+        Blog.objects.filter(status='published', is_featured=True)
+        .select_related('author', 'category')
     )
+    context = {
+        'blogs': blogs,
+        'categories': Category.objects.all(),
+        'featured_blogs': blogs[:3],
+    }
+    return render(request, 'blog_list.html', context)
+
 
 def booking_view(request):
     if request.method == 'POST':
