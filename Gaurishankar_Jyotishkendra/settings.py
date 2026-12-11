@@ -236,11 +236,18 @@ STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # Whitenoise for serving static files
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+STORAGES = {
+    'default': {
+        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+    },
+    'staticfiles': {
+        'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
+    },
+}
 
 # But use simpler storage for Vercel and Render (serverless environments)
 if os.getenv('VERCEL') or os.getenv('RENDER'):
-    STATICFILES_STORAGE = 'whitenoise.storage.CompressedStaticFilesStorage'
+    STORAGES['staticfiles']['BACKEND'] = 'whitenoise.storage.CompressedStaticFilesStorage'
 
 MEDIA_URL='/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR,'media')
@@ -282,6 +289,9 @@ if not DEBUG:
     # Don't force SSL redirect on Vercel (handled by Vercel)
     if not os.getenv('VERCEL'):
         SECURE_SSL_REDIRECT = True
+    # Trust X-Forwarded-Proto from Vercel/Render proxies so request.is_secure() works
+    if os.getenv('VERCEL') or os.getenv('RENDER'):
+        SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
     SECURE_BROWSER_XSS_FILTER = True
