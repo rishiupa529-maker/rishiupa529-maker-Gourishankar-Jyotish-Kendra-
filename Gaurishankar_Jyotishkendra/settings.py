@@ -141,57 +141,56 @@ WSGI_APPLICATION = 'Gaurishankar_Jyotishkendra.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-# Use DATABASE_URL if available (Render, Vercel, etc.)
+# Database configuration
+# Priority: DATABASE_URL > DB_* env vars > local SQLite
+
+DATABASES = {}
+
+# 1) DATABASE_URL (Render, Vercel, Heroku, Neon, etc.)
+#    Supports postgres:// and mysql:// URLs
 if os.getenv('DATABASE_URL'):
-    try:
-        DATABASES = {
-            'default': dj_database_url.config(
-                default=os.getenv('DATABASE_URL'),
-                conn_max_age=60,
-                conn_health_checks=True,
-                ssl_require=True,
-            )
-        }
-        print("Using PostgreSQL database from DATABASE_URL")
-    except Exception as e:
-        print(f"Error configuring DATABASE_URL: {e}")
-        print("Falling back to SQLite")
-        database_path = BASE_DIR / 'db.sqlite3'
-        DATABASES = {
-            'default': {
-                'ENGINE': 'django.db.backends.sqlite3',
-                'NAME': database_path,
-            }
-        }
-# Use MySQL for production if credentials are provided
-elif os.getenv('DB_ENGINE'):
-    DATABASES = {
-        'default': {
-            'ENGINE': os.getenv('DB_ENGINE'),
-            'NAME': os.getenv('DB_NAME'),
-            'USER': os.getenv('DB_USER'),
-            'PASSWORD': os.getenv('DB_PASSWORD'),
-            'HOST': os.getenv('DB_HOST'),
-            'PORT': os.getenv('DB_PORT'),
-            'CONN_MAX_AGE': 60,  # Connection pooling - reuse connections for 60 seconds
-            'OPTIONS': {
-                'ssl': {'ca': ''},  # Required for Aiven MySQL
-                'connect_timeout': 5,  # Reduced timeout for faster failure
-                'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
-            },
-        }
+    DATABASES['default'] = dj_database_url.config(
+        default=os.getenv('DATABASE_URL'),
+        conn_max_age=60,
+        conn_health_checks=True,
+    )
+    print(f"Using database from DATABASE_URL ({DATABASES['default']['ENGINE']})")
+
+# 2) Explicit DB_* environment variables (e.g. MySQL on Aiven)
+elif all(os.getenv(k) for k in ('DB_ENGINE', 'DB_NAME', 'DB_USER', 'DB_PASSWORD', 'DB_HOST')):
+    DATABASES['default'] = {
+        'ENGINE': os.getenv('DB_ENGINE'),
+        'NAME': os.getenv('DB_NAME'),
+        'USER': os.getenv('DB_USER'),
+        'PASSWORD': os.getenv('DB_PASSWORD'),
+        'HOST': os.getenv('DB_HOST'),
+        'PORT': os.getenv('DB_PORT', '3306'),
+        'CONN_MAX_AGE': 60,
+        'OPTIONS': {
+            'connect_timeout': 10,
+            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
+        },
     }
-    print("Using MySQL database")
+    if DATABASES['default']['ENGINE'] == 'django.db.backends.mysql':
+        # Aiven MySQL requires SSL
+        DATABASES['default']['OPTIONS']['ssl'] = {'ca': ''}
+    print(f"Using {DATABASES['default']['ENGINE']} database from DB_* env vars")
+
+# 3) Local development fallback - SQLite file
 else:
-    # Use file-based SQLite for local development
     database_path = BASE_DIR / 'db.sqlite3'
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': database_path,
-        }
+    DATABASES['default'] = {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': database_path,
     }
-    print("Using SQLite database for development")
+    if not DEBUG:
+        import warnings
+        warnings.warn(
+            "DATABASE_URL/DB_* not set - using SQLite in production. "
+            "This is ephemeral on serverless hosts and will lose data.",
+            RuntimeWarning,
+        )
+    print("Using SQLite database (local development)")
 
 
 # Password validation
