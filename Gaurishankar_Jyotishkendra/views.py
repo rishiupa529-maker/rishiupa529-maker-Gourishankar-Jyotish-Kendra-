@@ -89,8 +89,8 @@ def kundli_view(request):
     error = None
     if request.method == 'POST':
         from datetime import datetime
-        from .kundli_calc import compute_kundli
         try:
+            from .kundli_calc import compute_kundli
             dob = datetime.strptime(request.POST.get('dob', ''), '%Y-%m-%d').date()
             tob = datetime.strptime(request.POST.get('tob', ''), '%H:%M').time()
             result = compute_kundli(
@@ -102,10 +102,10 @@ def kundli_view(request):
             )
         except ValueError as e:
             error = str(e)
-        except Exception:
+        except Exception as e:
             import logging
             logging.getLogger(__name__).exception('Kundli calculation failed')
-            error = 'Kundli calculation failed. Please check your details and try again.'
+            error = f'Kundli calculation failed: {e}'
     return render(request, 'kundli.html', {
         'result': result,
         'error': error,
