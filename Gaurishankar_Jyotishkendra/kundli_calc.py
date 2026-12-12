@@ -38,14 +38,14 @@ TITHIS = [
 
 # (display name, swe planet id, short code)
 GRAHAS = [
-    ('Sun', swe.SE_SUN, 'Su'),
-    ('Moon', swe.SE_MOON, 'Mo'),
-    ('Mars', swe.SE_MARS, 'Ma'),
-    ('Mercury', swe.SE_MERCURY, 'Me'),
-    ('Jupiter', swe.SE_JUPITER, 'Ju'),
-    ('Venus', swe.SE_VENUS, 'Ve'),
-    ('Saturn', swe.SE_SATURN, 'Sa'),
-    ('Rahu', swe.SE_MEAN_NODE, 'Ra'),
+    ('Sun', swe.SUN, 'Su'),
+    ('Moon', swe.MOON, 'Mo'),
+    ('Mars', swe.MARS, 'Ma'),
+    ('Mercury', swe.MERCURY, 'Me'),
+    ('Jupiter', swe.JUPITER, 'Ju'),
+    ('Venus', swe.VENUS, 'Ve'),
+    ('Saturn', swe.SATURN, 'Sa'),
+    ('Rahu', swe.MEAN_NODE, 'Ra'),
 ]
 
 _geocoder = Nominatim(user_agent='gaurishankar-jyotishkendra/1.0')
