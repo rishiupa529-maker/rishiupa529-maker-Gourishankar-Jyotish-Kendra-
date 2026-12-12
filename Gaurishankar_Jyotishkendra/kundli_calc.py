@@ -97,8 +97,9 @@ def compute_kundli(name, gender, dob, tob, place):
 
     planets = []
     for label, pid, code in GRAHAS:
-        lon_ecl, _lat_ecl, _dist, speed, *_ = swe.calc_ut(jd, pid, FLAGS)
-        planets.append(_make_planet(label, code, lon_ecl % 360, speed, lagna_idx))
+        res = swe.calc_ut(jd, pid, FLAGS)
+        coords = res[0]  # (lon, lat, dist, lon_speed, lat_speed, dist_speed)
+        planets.append(_make_planet(label, code, coords[0] % 360, coords[3], lagna_idx))
 
     # Ketu = Rahu + 180 degrees
     rahu_lon = planets[7]['longitude']
