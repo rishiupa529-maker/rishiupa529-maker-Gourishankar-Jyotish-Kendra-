@@ -83,6 +83,36 @@ def featured_blogs(request):
     return render(request, 'blog_list.html', context)
 
 
+def kundli_view(request):
+    """Kundli Analysis - birth chart calculator"""
+    result = None
+    error = None
+    if request.method == 'POST':
+        from datetime import datetime
+        from .kundli_calc import compute_kundli
+        try:
+            dob = datetime.strptime(request.POST.get('dob', ''), '%Y-%m-%d').date()
+            tob = datetime.strptime(request.POST.get('tob', ''), '%H:%M').time()
+            result = compute_kundli(
+                name=request.POST.get('name', '').strip() or 'Janam Patel',
+                gender=request.POST.get('gender', 'male'),
+                dob=dob,
+                tob=tob,
+                place=request.POST.get('place', '').strip(),
+            )
+        except ValueError as e:
+            error = str(e)
+        except Exception:
+            import logging
+            logging.getLogger(__name__).exception('Kundli calculation failed')
+            error = 'Kundli calculation failed. Please check your details and try again.'
+    return render(request, 'kundli.html', {
+        'result': result,
+        'error': error,
+        'form_data': request.POST if request.method == 'POST' else None,
+    })
+
+
 def booking_view(request):
     if request.method == 'POST':
         form = BookingForm(request.POST)

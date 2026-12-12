@@ -27,3 +27,8 @@ django-cors-headers>=4.3.1
 
 # Email (optional - for production email backend)
 django-anymail>=10.2
+
+# Kundli / astrology calculation
+pyswisseph>=2.10.3
+geopy>=2.4.0
+timezonefinder>=6.5.0

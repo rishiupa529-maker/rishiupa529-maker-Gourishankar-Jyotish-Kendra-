@@ -40,6 +40,8 @@ urlpatterns = [
         name='featured_blogs'
     ),
 
+    path('kundli/', views.kundli_view, name='kundli'),
+
     path('booking/', views.booking_view, name='booking'),
 
 ]

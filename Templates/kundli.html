@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    .kundli-wrap { max-width: 1100px; margin: 0 auto; padding: 120px 20px 60px; }
+    .kundli-card { background: var(--bg-card, #221108); border: 1px solid var(--border-gold, #d4af37); border-radius: 15px; padding: 35px; margin-bottom: 30px; }
+    .kundli-card h2 { font-family: 'Cinzel', serif; color: var(--gold-primary, #f4ce6a); text-align: center; margin-bottom: 8px; }
+    .kundli-card .sub { text-align: center; color: var(--text-muted, #cbb); margin-bottom: 25px; }
+    .kform-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
+    .kform-grid label { display: block; font-size: 14px; color: var(--gold-primary, #f4ce6a); margin-bottom: 6px; }
+    .kform-grid input, .kform-grid select {
+        width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border-gold, #d4af37);
+        background: var(--bg-glass, rgba(38,19,9,.7)); color: #fff; font-size: 15px; box-sizing: border-box;
+    }
+    .kform-grid input:focus, .kform-grid select:focus { outline: none; border-color: var(--gold-primary, #f4ce6a); }
+    .k-submit { margin-top: 22px; width: 100%; padding: 14px; border: none; border-radius: 8px; cursor: pointer;
+        background: var(--gold-gradient, linear-gradient(135deg,#d4af37,#8a6d1f)); color: #1a0c02; font-weight: 700; font-size: 16px; }
+    .k-error { background: #3a0d0d; border: 1px solid #e05; color: #fbb; padding: 14px; border-radius: 8px; margin-bottom: 20px; text-align: center; }
+
+    .details-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-bottom: 25px; }
+    .detail-box { background: var(--bg-glass, rgba(38,19,9,.7)); border: 1px solid var(--border-gold, #d4af37); border-radius: 10px; padding: 14px; text-align: center; }
+    .detail-box .lbl { font-size: 12px; color: var(--text-muted, #cbb); text-transform: uppercase; letter-spacing: 1px; }
+    .detail-box .val { font-size: 17px; color: var(--gold-primary, #f4ce6a); font-weight: 700; margin-top: 5px; }
+
+    .chart-wrap { display: flex; justify-content: center; margin: 25px 0; }
+    .south-chart { border-collapse: collapse; width: 560px; max-width: 100%; }
+    .south-chart td { border: 1px solid var(--border-gold, #d4af37); height: 105px; width: 33.33%; vertical-align: top; padding: 6px; position: relative; background: var(--bg-glass, rgba(38,19,9,.7)); }
+    .sign-no { position: absolute; top: 4px; left: 6px; font-size: 12px; color: var(--text-muted, #cbb); }
+    .sign-name { font-size: 11px; color: var(--text-muted, #cbb); text-align: center; margin-top: 14px; }
+    .lagna-tag { position: absolute; top: 4px; right: 6px; font-size: 10px; color: #1a0c02; background: var(--gold-primary, #f4ce6a); padding: 1px 6px; border-radius: 4px; font-weight: 700; }
+    .planet-list { margin-top: 18px; text-align: center; }
+    .planet-list span { display: inline-block; margin: 2px 4px; font-size: 14px; color: #fff; background: rgba(212,175,55,.15); border: 1px solid var(--border-gold, #d4af37); border-radius: 6px; padding: 3px 8px; }
+    .planet-list .retro { color: #ff9d9d; }
+
+    table.planet-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    table.planet-table th, table.planet-table td { border: 1px solid var(--border-gold, #d4af37); padding: 10px; text-align: center; font-size: 14px; }
+    table.planet-table th { background: rgba(212,175,55,.2); color: var(--gold-primary, #f4ce6a); }
+    table.planet-table td { color: #eee; }
+    .retro-badge { color: #ff9d9d; font-size: 12px; }
+</style>
+
+<div class="kundli-wrap">
+    <div class="kundli-card">
+        <h2>कुंडली विश्लेषण</h2>
+        <p class="sub">Kundli Analysis — जन्म विवरण भरें, अपनी जन्म कुंडली तुरंत प्राप्त करें</p>
+
+        {% if error %}
+        <div class="k-error">{{ error }}</div>
+        {% endif %}
+
+        <form method="post" action="{% url 'kundli' %}">
+            {% csrf_token %}
+            <div class="kform-grid">
+                <div>
+                    <label for="name">नाम / Name</label>
+                    <input type="text" id="name" name="name" value="{{ form_data.name|default:'' }}" placeholder="अपना नाम" required>
+                </div>
+                <div>
+                    <label for="gender">लिंग / Gender</label>
+                    <select id="gender" name="gender">
+                        <option value="male" {% if form_data.gender == 'male' %}selected{% endif %}>Male</option>
+                        <option value="female" {% if form_data.gender == 'female' %}selected{% endif %}>Female</option>
+                        <option value="other" {% if form_data.gender == 'other' %}selected{% endif %}>Other</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="dob">जन्म तिथि / Date of Birth</label>
+                    <input type="date" id="dob" name="dob" value="{{ form_data.dob|default:'' }}" required>
+                </div>
+                <div>
+                    <label for="tob">जन्म समय / Time of Birth</label>
+                    <input type="time" id="tob" name="tob" value="{{ form_data.tob|default:'' }}" required>
+                </div>
+                <div style="grid-column: span 2;">
+                    <label for="place">जन्म स्थान / Place of Birth</label>
+                    <input type="text" id="place" name="place" value="{{ form_data.place|default:'' }}" placeholder="जैसे: इंदौर, मध्य प्रदेश" required>
+                </div>
+            </div>
+            <button type="submit" class="k-submit">कुंडली बनाएं / Generate Kundli</button>
+        </form>
+    </div>
+
+    {% if result %}
+    <div class="kundli-card">
+        <h2>{{ result.name }} की जन्म कुंडली</h2>
+        <p class="sub">{{ result.dob }} | {{ result.tob }} | {{ result.place }}</p>
+
+        <div class="details-grid">
+            <div class="detail-box"><div class="lbl">लग्न (Lagna)</div><div class="val">{{ result.lagna.rashi }} {{ result.lagna.degree }}°</div></div>
+            <div class="detail-box"><div class="lbl">चंद्र राशि</div><div class="val">{{ result.moon.rashi }}</div></div>
+            <div class="detail-box"><div class="lbl">नक्षत्र</div><div class="val">{{ result.moon.nakshatra }} ({{ result.moon.pada }})</div></div>
+            <div class="detail-box"><div class="lbl">सूर्य राशि</div><div class="val">{{ result.sun_rashi }}</div></div>
+            <div class="detail-box"><div class="lbl">तिथि</div><div class="val">{{ result.tithi.name }} ({{ result.tithi.paksha }})</div></div>
+        </div>
+
+        <div class="chart-wrap">
+            <table class="south-chart">
+                {% for row in result.cells %}
+                <tr>
+                    {% for cell in row %}
+                    <td>
+                        <span class="sign-no">{{ cell.sign_num }}</span>
+                        {% if cell.is_lagna %}<span class="lagna-tag">LAGNA</span>{% endif %}
+                        <div class="sign-name">{{ cell.sign_name }}</div>
+                        <div class="planet-list">
+                            {% for p in cell.planets %}
+                            <span class="{% if p.retrograde %}retro{% endif %}">{{ p.code }}<small> ({{ p.house }})</small></span>
+                            {% endfor %}
+                        </div>
+                    </td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+        <p style="text-align:center;color:var(--text-muted,#cbb);font-size:13px;">South Indian Chart — Planets shown with House numbers (Lagna = 1st house)</p>
+
+        <table class="planet-table">
+            <tr><th>ग्रह</th><th>राशि</th><th>अंश</th><th>भाव</th><th>स्थिति</th></tr>
+            {% for p in result.planets %}
+            <tr>
+                <td>{{ p.name }}</td>
+                <td>{{ p.rashi }}</td>
+                <td>{{ p.degree }}°</td>
+                <td>{{ p.house }}</td>
+                <td>{% if p.retrograde %}<span class="retro-badge">वक्री (Retrograde)</span>{% else %}Direct{% endif %}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
