@@ -83,6 +83,48 @@ def featured_blogs(request):
     return render(request, 'blog_list.html', context)
 
 
+def panchang_view(request):
+    """Daily Panchang - Tithi, Nakshatra, Yoga, Rahukaal"""
+    from datetime import datetime
+
+    error = None
+    result = None
+    try:
+        from .panchang_calc import CITIES, compute_panchang
+    except Exception:
+        CITIES, compute_panchang = {}, None
+        error = 'पंचांग सेवा अस्थायी रूप से उपलब्ध नहीं है'
+
+    city_key = request.GET.get('city', 'ujjain')
+    if city_key not in CITIES:
+        city_key = next(iter(CITIES), 'ujjain')
+
+    date_str = request.GET.get('date', '')
+    for_date = None
+    if date_str:
+        try:
+            for_date = datetime.strptime(date_str, '%Y-%m-%d').date()
+        except ValueError:
+            date_str = ''
+
+    if compute_panchang:
+        try:
+            result = compute_panchang(city_key, for_date)
+        except Exception as e:
+            import logging
+            logging.getLogger(__name__).exception('Panchang calculation failed')
+            error = f'पंचांग गणना में त्रुटि: {e}'
+
+    return render(request, 'panchang.html', {
+        'result': result,
+        'error': error,
+        'cities': CITIES,
+        'selected_city': city_key,
+        'selected_date': date_str,
+        'today': datetime.now().date().isoformat(),
+    })
+
+
 def booking_view(request):
     if request.method == 'POST':
         form = BookingForm(request.POST)

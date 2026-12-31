@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .panchang-hero {
+        text-align: center;
+        padding: 60px 20px 30px;
+    }
+    .panchang-hero h1 {
+        font-family: 'Cinzel', serif;
+        color: var(--gold-primary);
+        font-size: 36px;
+        margin-bottom: 10px;
+    }
+    .panchang-hero p {
+        color: var(--text-muted);
+    }
+    .panchang-form {
+        max-width: 640px;
+        margin: 0 auto 40px;
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .panchang-form select,
+    .panchang-form input[type="date"] {
+        background: var(--bg-card);
+        border: var(--border-gold);
+        color: var(--text-light);
+        padding: 12px 18px;
+        border-radius: 10px;
+        font-size: 15px;
+        min-width: 220px;
+    }
+    .panchang-grid {
+        max-width: 1000px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 22px;
+        padding: 0 20px 60px;
+    }
+    .panchang-card {
+        background: var(--bg-glass);
+        border: var(--border-gold);
+        border-radius: 16px;
+        padding: 28px 22px;
+        text-align: center;
+        transition: var(--transition);
+    }
+    .panchang-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-gold);
+    }
+    .panchang-card .pc-icon {
+        font-size: 34px;
+        color: var(--gold-primary);
+        margin-bottom: 14px;
+    }
+    .panchang-card .pc-label {
+        font-size: 12px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: 8px;
+    }
+    .panchang-card .pc-value {
+        font-family: 'Cinzel', serif;
+        font-size: 24px;
+        color: var(--gold-primary);
+        line-height: 1.3;
+    }
+    .panchang-card .pc-sub {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin-top: 8px;
+    }
+    .panchang-error {
+        text-align: center;
+        color: #ff8080;
+        padding: 20px;
+    }
+    @media (max-width: 600px) {
+        .panchang-form select,
+        .panchang-form input[type="date"] {
+            min-width: 100%;
+        }
+        .panchang-hero h1 {
+            font-size: 28px;
+        }
+    }
+</style>
+
+<section class="panchang-hero">
+    <span class="section-subtitle">Free Online Features</span>
+    <h1>दैनिक पंचांग</h1>
+    <p>गाँव एवं शहर चुनें — तिथि, नक्षत्र, योग, सूर्योदय/सूर्यास्त और राहुकाल की जानकारी</p>
+</section>
+
+<form method="get" class="panchang-form">
+    <select name="city" onchange="this.form.submit()">
+        {% for key, city in cities.items %}
+        <option value="{{ key }}" {% if key == selected_city %}selected{% endif %}>{{ city.label }}</option>
+        {% endfor %}
+    </select>
+    <input type="date" name="date" value="{{ selected_date|default:today }}" onchange="this.form.submit()">
+    <button type="submit" class="btn-gold"><i class="fa-solid fa-calendar-check"></i> देखें</button>
+</form>
+
+{% if error %}
+    <p class="panchang-error">{{ error }}</p>
+{% endif %}
+
+{% if result %}
+<div class="panchang-grid">
+    <div class="panchang-card">
+        <div class="pc-icon"><i class="fa-solid fa-calendar-day"></i></div>
+        <div class="pc-label">वार / Day</div>
+        <div class="pc-value">{{ result.weekday_hi }}</div>
+        <div class="pc-sub">{{ result.weekday_en }} — {{ result.date|date:'d M Y' }}</div>
+    </div>
+
+    <div class="panchang-card">
+        <div class="pc-icon"><i class="fa-solid fa-moon"></i></div>
+        <div class="pc-label">तिथि / Tithi</div>
+        <div class="pc-value">{{ result.tithi.name }}</div>
+        <div class="pc-sub">{{ result.tithi.paksha }} Paksha — तिथि {{ result.tithi.number }}/30</div>
+    </div>
+
+    <div class="panchang-card">
+        <div class="pc-icon"><i class="fa-solid fa-star"></i></div>
+        <div class="pc-label">नक्षत्र / Nakshatra</div>
+        <div class="pc-value">{{ result.nakshatra.name }}</div>
+        <div class="pc-sub">नक्षत्र {{ result.nakshatra.number }} — पद {{ result.nakshatra.pada }}</div>
+    </div>
+
+    <div class="panchang-card">
+        <div class="pc-icon"><i class="fa-solid fa-infinity"></i></div>
+        <div class="pc-label">योग / Yoga</div>
+        <div class="pc-value">{{ result.yoga.name }}</div>
+        <div class="pc-sub">योग {{ result.yoga.number }}/27</div>
+    </div>
+
+    <div class="panchang-card">
+        <div class="pc-icon"><i class="fa-solid fa-sun"></i></div>
+        <div class="pc-label">सूर्योदय / Sunset</div>
+        <div class="pc-value">{{ result.sunrise }}</div>
+        <div class="pc-sub">सूर्यास्त: {{ result.sunset }}</div>
+    </div>
+
+    <div class="panchang-card" style="border-color: rgba(255,80,80,0.4);">
+        <div class="pc-icon" style="color:#ff8080;"><i class="fa-solid fa-clock"></i></div>
+        <div class="pc-label">राहुकाल / Rahukaal</div>
+        <div class="pc-value" style="color:#ff8080;">{{ result.rahukaal.start }} – {{ result.rahukaal.end }}</div>
+        <div class="pc-sub">{{ result.city }} — इस समय महत्वपूर्ण कार्य न करें</div>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}
