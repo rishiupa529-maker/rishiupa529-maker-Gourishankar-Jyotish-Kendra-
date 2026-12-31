@@ -119,7 +119,7 @@ def compute_kundli(name, gender, dob, tob, place):
         sign_idx = sign_num - 1
         occupants = []
         for p in planets:
-            if p['sign_num'] == sign_num:
+            if p['rashi_num'] == sign_num:
                 occupants.append(p)
         cells.append({
             'sign_num': sign_num,
