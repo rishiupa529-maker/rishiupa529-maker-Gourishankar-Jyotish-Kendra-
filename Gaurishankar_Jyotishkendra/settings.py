@@ -192,15 +192,15 @@ else:
 # TiDB Cloud / MySQL hosts require TLS. Verify against the ISRG Root X1
 # CA when available; otherwise fall back to unverified TLS.
 if DATABASES['default']['ENGINE'] == 'django.db.backends.mysql':
+    _opts = DATABASES['default'].setdefault('OPTIONS', {})
+    if _opts is None:
+        _opts = {}
+        DATABASES['default']['OPTIONS'] = _opts
     tidb_ca = BASE_DIR / 'certs' / 'isrgrootx1.pem'
     if tidb_ca.exists():
-        DATABASES['default'].setdefault('OPTIONS', {})['ssl'] = {
-            'ca': str(tidb_ca),
-        }
+        _opts['ssl'] = {'ca': str(tidb_ca)}
     else:
-        DATABASES['default'].setdefault('OPTIONS', {}).setdefault(
-            'ssl', {'check_hostname': False}
-        )
+        _opts.setdefault('ssl', {'check_hostname': False})
 
     # TiDB Cloud reports itself as MySQL 8.0.x while Django 6.x requires
     # MySQL >= 8.4. TiDB is wire-compatible with MySQL 8, so report a
