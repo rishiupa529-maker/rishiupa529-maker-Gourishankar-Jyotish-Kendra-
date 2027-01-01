@@ -171,9 +171,6 @@ elif all(os.getenv(k) for k in ('DB_ENGINE', 'DB_NAME', 'DB_USER', 'DB_PASSWORD'
             'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
         },
     }
-    if DATABASES['default']['ENGINE'] == 'django.db.backends.mysql':
-        # MySQL hosts (TiDB Cloud, Aiven, etc.) require TLS
-        DATABASES['default']['OPTIONS']['ssl'] = {'check_hostname': False}
     print(f"Using {DATABASES['default']['ENGINE']} database from DB_* env vars")
 
 # 3) Local development fallback - SQLite file
@@ -192,12 +189,18 @@ else:
         )
     print("Using SQLite database (local development)")
 
-# TiDB Cloud / MySQL hosts require TLS. Enable encrypted connection
-# without CA verification when no ssl option was configured.
+# TiDB Cloud / MySQL hosts require TLS. Verify against the ISRG Root X1
+# CA when available; otherwise fall back to unverified TLS.
 if DATABASES['default']['ENGINE'] == 'django.db.backends.mysql':
-    DATABASES['default'].setdefault('OPTIONS', {}).setdefault(
-        'ssl', {'check_hostname': False}
-    )
+    tidb_ca = BASE_DIR / 'certs' / 'isrgrootx1.pem'
+    if tidb_ca.exists():
+        DATABASES['default'].setdefault('OPTIONS', {})['ssl'] = {
+            'ca': str(tidb_ca),
+        }
+    else:
+        DATABASES['default'].setdefault('OPTIONS', {}).setdefault(
+            'ssl', {'check_hostname': False}
+        )
 
     # TiDB Cloud reports itself as MySQL 8.0.x while Django 6.x requires
     # MySQL >= 8.4. TiDB is wire-compatible with MySQL 8, so report a
