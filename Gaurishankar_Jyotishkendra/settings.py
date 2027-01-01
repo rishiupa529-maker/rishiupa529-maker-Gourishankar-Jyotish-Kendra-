@@ -24,7 +24,7 @@ if env_path.exists():
     load_dotenv(env_path)
 
 # Configure pymysql as MySQL client if using MySQL
-if os.getenv('DB_ENGINE') == 'django.db.backends.mysql':
+if os.getenv('DB_ENGINE') == 'django.db.backends.mysql' or os.getenv('DATABASE_URL', '').startswith('mysql'):
     try:
         import pymysql
         pymysql.install_as_MySQLdb()
@@ -172,11 +172,8 @@ elif all(os.getenv(k) for k in ('DB_ENGINE', 'DB_NAME', 'DB_USER', 'DB_PASSWORD'
         },
     }
     if DATABASES['default']['ENGINE'] == 'django.db.backends.mysql':
-        # Aiven MySQL requires SSL with the project CA certificate
-        ca_path = BASE_DIR / 'certs' / 'ca.pem'
-        DATABASES['default']['OPTIONS']['ssl'] = {
-            'ca': str(ca_path) if ca_path.exists() else '',
-        }
+        # MySQL hosts (TiDB Cloud, Aiven, etc.) require TLS
+        DATABASES['default']['OPTIONS']['ssl'] = {'check_hostname': False}
     print(f"Using {DATABASES['default']['ENGINE']} database from DB_* env vars")
 
 # 3) Local development fallback - SQLite file
@@ -194,6 +191,30 @@ else:
             RuntimeWarning,
         )
     print("Using SQLite database (local development)")
+
+# TiDB Cloud / MySQL hosts require TLS. Enable encrypted connection
+# without CA verification when no ssl option was configured.
+if DATABASES['default']['ENGINE'] == 'django.db.backends.mysql':
+    DATABASES['default'].setdefault('OPTIONS', {}).setdefault(
+        'ssl', {'check_hostname': False}
+    )
+
+    # TiDB Cloud reports itself as MySQL 8.0.x while Django 6.x requires
+    # MySQL >= 8.4. TiDB is wire-compatible with MySQL 8, so report a
+    # compatible version only for TiDB connections.
+    try:
+        from django.db.backends.mysql.base import DatabaseWrapper as _MySQLWrapper
+        _orig_mysql_version = _MySQLWrapper.mysql_version
+        _orig_mysql_version_func = getattr(_orig_mysql_version, 'fget', None) or _orig_mysql_version.func
+
+        def _tidb_mysql_version(self):
+            if 'tidb' in self.mysql_server_info.lower():
+                return (8, 4, 0)
+            return _orig_mysql_version_func(self)
+
+        _MySQLWrapper.mysql_version = property(_tidb_mysql_version)
+    except Exception:
+        pass
 
 
 # Password validation
