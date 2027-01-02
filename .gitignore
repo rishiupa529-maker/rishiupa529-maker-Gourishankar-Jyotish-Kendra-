@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+staticfiles/
+.env
+
+# local/junk
+db.sqlite3
+nul
+static/image/.jpg
+static/image/2ND SEM.pdf

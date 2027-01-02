@@ -1,0 +1,1008 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% load static %}
+
+<div class="gk-gallery-page">
+
+
+    <!-- =========================================
+         GALLERY INTRO
+    ========================================== -->
+
+    <section class="gk-gallery-intro">
+
+        <div class="gk-gallery-intro-inner">
+
+            <p>
+                गौरीशंकर ज्योतिष केंद्र से जुड़े धार्मिक आयोजनों,
+                पूजा-अनुष्ठानों, मंदिरों और विशेष कार्यक्रमों की
+                तस्वीरों का संग्रह।
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         CATEGORY FILTER
+    ========================================== -->
+
+    <section class="gk-gallery-section">
+
+        <div class="gk-gallery-container">
+
+            <div class="gk-gallery-tabs">
+
+                <button
+                    class="gk-gallery-tab gk-gallery-active"
+                    data-filter="all">
+                    <i class="fa-solid fa-border-all"></i>
+                    सभी
+                </button>
+
+                <button
+                    class="gk-gallery-tab"
+                    data-filter="temple">
+                    <i class="fa-solid fa-gopuram"></i>
+                    Temple
+                </button>
+
+                <button
+                    class="gk-gallery-tab"
+                    data-filter="pooja">
+                    <i class="fa-solid fa-om"></i>
+                    Pooja
+                </button>
+
+                <button
+                    class="gk-gallery-tab"
+                    data-filter="event">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    Event
+                </button>
+
+                <button
+                    class="gk-gallery-tab"
+                    data-filter="yagya">
+                    <i class="fa-solid fa-fire"></i>
+                    Yagya
+                </button>
+
+                <button
+                    class="gk-gallery-tab"
+                    data-filter="other">
+                    <i class="fa-solid fa-images"></i>
+                    Other
+                </button>
+
+            </div>
+
+
+            <!-- =====================================
+                 GALLERY GRID
+            ====================================== -->
+
+            <div class="gk-gallery-grid">
+
+
+                <!-- TEMPLE 1 -->
+
+                <div class="gk-gallery-item"
+                     data-category="temple">
+
+                    <img src="https://i.pinimg.com/736x/94/50/35/945035d7744e0f5a1b23f334c2a5fd51.jpg"
+                         alt="Temple">
+
+                    <div class="gk-gallery-overlay">
+
+                        <div class="gk-gallery-overlay-content">
+
+                            <span>Temple</span>
+
+                            <h3>
+                                पवित्र मंदिर
+                            </h3>
+
+                            <button
+                                class="gk-gallery-view"
+                                data-image="https://i.pinimg.com/736x/94/50/35/945035d7744e0f5a1b23f334c2a5fd51.jpg">
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TEMPLE 2 -->
+
+                <div class="gk-gallery-item"
+                     data-category="temple">
+
+                    <img src="{% static 'image/temple2.jpg' %}"
+                         alt="Temple">
+
+                    <div class="gk-gallery-overlay">
+
+                        <div class="gk-gallery-overlay-content">
+
+                            <span>Temple</span>
+
+                            <h3>
+                                मंदिर दर्शन
+                            </h3>
+
+                            <button
+                                class="gk-gallery-view"
+                                data-image="{% static 'image/temple2.jpg' %}">
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TEMPLE 3 -->
+
+                <div class="gk-gallery-item"
+                     data-category="temple">
+
+                    <img src="{% static 'image/temple3.jpg' %}"
+                         alt="Temple">
+
+                    <div class="gk-gallery-overlay">
+
+                        <div class="gk-gallery-overlay-content">
+
+                            <span>Temple</span>
+
+                            <h3>
+                                दिव्य स्थान
+                            </h3>
+
+                            <button
+                                class="gk-gallery-view"
+                                data-image="{% static 'image/temple3.jpg' %}">
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TEMPLE 4 -->
+
+                <div class="gk-gallery-item"
+                     data-category="temple">
+
+                    <img src="{% static 'image/temple4.jpg' %}"
+                         alt="Temple">
+
+                    <div class="gk-gallery-overlay">
+
+                        <div class="gk-gallery-overlay-content">
+
+                            <span>Temple</span>
+
+                            <h3>
+                                मंदिर परिसर
+                            </h3>
+
+                            <button
+                                class="gk-gallery-view"
+                                data-image="{% static 'image/temple4.jpg' %}">
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TEMPLE 5 -->
+
+                <div class="gk-gallery-item"
+                     data-category="temple">
+
+                    <img src="{% static 'image/temple1.jpg' %}"
+                         alt="Temple">
+
+                    <div class="gk-gallery-overlay">
+
+                        <div class="gk-gallery-overlay-content">
+
+                            <span>Temple</span>
+
+                            <h3>
+                                आध्यात्मिक वातावरण
+                            </h3>
+
+                            <button
+                                class="gk-gallery-view"
+                                data-image="{% static 'image/temple1.jpg' %}">
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TEMPLE 6 -->
+
+                <div class="gk-gallery-item"
+                     data-category="temple">
+
+                    <img src="{% static 'image/temple7.png' %}"
+                         alt="Temple">
+
+                    <div class="gk-gallery-overlay">
+
+                        <div class="gk-gallery-overlay-content">
+
+                            <span>Temple</span>
+
+                            <h3>
+                                पावन धाम
+                            </h3>
+
+                            <button
+                                class="gk-gallery-view"
+                                data-image="{% static 'image/temple7.png' %}">
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+
+                <!-- =================================
+                     EVENT
+                ================================== -->
+
+                <div class="gk-gallery-item"
+                     data-category="event">
+
+                    <img src="{% static 'image/event1.jpg' %}"
+                         alt="Event">
+
+                    <div class="gk-gallery-overlay">
+
+                        <div class="gk-gallery-overlay-content">
+
+                            <span>Event</span>
+
+                            <h3>धार्मिक आयोजन</h3>
+
+                            <button
+                                class="gk-gallery-view"
+                                data-image="{% static 'image/event1.jpg' %}">
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="gk-gallery-item"
+                     data-category="event">
+
+                    <img src="{% static 'image/event2.jpg' %}"
+                         alt="Event">
+
+                    <div class="gk-gallery-overlay">
+
+                        <div class="gk-gallery-overlay-content">
+
+                            <span>Event</span>
+
+                            <h3>विशेष कार्यक्रम</h3>
+
+                            <button
+                                class="gk-gallery-view"
+                                data-image="{% static 'image/event2.jpg' %}">
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="gk-gallery-item"
+                     data-category="event">
+
+                    <img src="{% static 'image/event3.jpg' %}"
+                         alt="Event">
+
+                    <div class="gk-gallery-overlay">
+
+                        <div class="gk-gallery-overlay-content">
+
+                            <span>Event</span>
+
+                            <h3>आध्यात्मिक कार्यक्रम</h3>
+
+                            <button
+                                class="gk-gallery-view"
+                                data-image="{% static 'image/event3.jpg' %}">
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="gk-gallery-item"
+                     data-category="event">
+
+                    <img src="{% static 'image/event4.jpg' %}"
+                         alt="Event">
+
+                    <div class="gk-gallery-overlay">
+
+                        <div class="gk-gallery-overlay-content">
+
+                            <span>Event</span>
+
+                            <h3>धार्मिक समारोह</h3>
+
+                            <button
+                                class="gk-gallery-view"
+                                data-image="{% static 'image/event4.jpg' %}">
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="gk-gallery-item"
+                     data-category="event">
+
+                    <img src="{% static 'image/event5.jpg' %}"
+                         alt="Event">
+
+                    <div class="gk-gallery-overlay">
+
+                        <div class="gk-gallery-overlay-content">
+
+                            <span>Event</span>
+
+                            <h3>विशेष अवसर</h3>
+
+                            <button
+                                class="gk-gallery-view"
+                                data-image="gallery/event5.jpg">
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="gk-gallery-item"
+                     data-category="event">
+
+                    <img src="{% static 'image/eventa.jpg' %}"
+                         alt="Event">
+
+                    <div class="gk-gallery-overlay">
+
+                        <div class="gk-gallery-overlay-content">
+
+                            <span>Event</span>
+
+                            <h3>सांस्कृतिक आयोजन</h3>
+
+                            <button
+                                class="gk-gallery-view"
+                                data-image="{% static 'image/eventa.jpg' %}">
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================
+                     YAGYA
+                ================================== -->
+
+                <div class="gk-gallery-item"
+                     data-category="yagya">
+
+                    <img src="https://i.pinimg.com/736x/d8/13/bb/d813bb1cee08fc831c6f5be1a0762007.jpg"
+                         alt="Yagya">
+
+                    <div class="gk-gallery-overlay">
+
+                        <div class="gk-gallery-overlay-content">
+
+                            <span>Yagya</span>
+
+                            <h3>यज्ञ अनुष्ठान</h3>
+
+                            <button
+                                class="gk-gallery-view"
+                                data-image="https://i.pinimg.com/736x/d8/13/bb/d813bb1cee08fc831c6f5be1a0762007.jpg">
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="gk-gallery-item"
+                     data-category="yagya">
+
+                    <img src="{% static 'image/yagya1.jpg' %}"
+                         alt="Yagya">
+
+                    <div class="gk-gallery-overlay">
+
+                        <div class="gk-gallery-overlay-content">
+
+                            <span>Yagya</span>
+
+                            <h3>वैदिक यज्ञ</h3>
+
+                            <button
+                                class="gk-gallery-view"
+                                data-image="{% static 'image/yagya1.jpg' %}">
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="gk-gallery-item"
+                     data-category="yagya">
+
+                    <img src="{% static 'image/evy.jpg' %}"
+                         alt="Yagya">
+
+                    <div class="gk-gallery-overlay">
+
+                        <div class="gk-gallery-overlay-content">
+
+                            <span>Yagya</span>
+
+                            <h3>हवन कार्यक्रम</h3>
+
+                            <button
+                                class="gk-gallery-view"
+                                data-image="{% static 'image/evy.jpg' %}">
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="gk-gallery-item"
+                     data-category="yagya">
+
+                    <img src="{% static 'image/y1.jpg' %}"
+                         alt="Yagya">
+
+                    <div class="gk-gallery-overlay">
+
+                        <div class="gk-gallery-overlay-content">
+
+                            <span>Yagya</span>
+
+                            <h3>हवन पूजन</h3>
+
+                            <button
+                                class="gk-gallery-view"
+                                data-image="{% static 'image/y1.jpg' %}">
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="gk-gallery-item"
+                     data-category="yagya">
+
+                    <img src="{% static 'image/y2.jpg' %}"
+                         alt="Yagya">
+
+                    <div class="gk-gallery-overlay">
+
+                        <div class="gk-gallery-overlay-content">
+
+                            <span>Yagya</span>
+
+                            <h3>विशेष यज्ञ</h3>
+
+                            <button
+                                class="gk-gallery-view"
+                                data-image="{% static 'image/y2.jpg' %}">
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="gk-gallery-item"
+                     data-category="yagya">
+
+                    <img src="{% static 'image/y3.jpg' %}"
+                         alt="Yagya">
+
+                    <div class="gk-gallery-overlay">
+
+                        <div class="gk-gallery-overlay-content">
+
+                            <span>Yagya</span>
+
+                            <h3>धार्मिक हवन</h3>
+
+                            <button
+                                class="gk-gallery-view"
+                                data-image="{% static 'image/y3.jpg' %}">
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================
+                     OTHER
+                ================================== -->
+
+                <div class="gk-gallery-item"
+                     data-category="other">
+
+                    <img src="{% static 'image/dadaguru.jpg' %}"
+                         alt="Dada Guru">
+
+                    <div class="gk-gallery-overlay">
+
+                        <div class="gk-gallery-overlay-content">
+
+                            <span>Other</span>
+
+                            <h3>दादा गुरु</h3>
+
+                            <button
+                                class="gk-gallery-view"
+                                data-image="{% static 'image/dadaguru.jpg' %}">
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="gk-gallery-item"
+                     data-category="other">
+
+                    <img src="{% static 'image/prem.jpg' %}"
+                         alt="Guru Prem Bhav">
+
+                    <div class="gk-gallery-overlay">
+
+                        <div class="gk-gallery-overlay-content">
+
+                            <span>Other</span>
+
+                            <h3>गुरु जी का प्रेम भाव</h3>
+
+                            <button
+                                class="gk-gallery-view"
+                                data-image="{% static 'image/prem.jpg' %}">
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="gk-gallery-item"
+                     data-category="other">
+
+                    <img src="{% static 'image/ashirvad.jpg' %}"
+                         alt="Guru Ashirvad">
+
+                    <div class="gk-gallery-overlay">
+
+                        <div class="gk-gallery-overlay-content">
+
+                            <span>Other</span>
+
+                            <h3>गुरु जी का आशीर्वाद उनके भक्तों पर</h3>
+
+                            <button
+                                class="gk-gallery-view"
+                                data-image="{% static 'image/ashirvad.jpg' %}">
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="gk-gallery-item"
+                     data-category="other">
+
+                    <img src="{% static 'image/prav.jpg' %}"
+                         alt="Parthiv Shivling">
+
+                    <div class="gk-gallery-overlay">
+
+                        <div class="gk-gallery-overlay-content">
+
+                            <span>Other</span>
+
+                            <h3>सवालख पार्थिव शिवलिंग निर्माण</h3>
+
+                            <button
+                                class="gk-gallery-view"
+                                data-image="{% static 'image/prav.jpg' %}">
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="gk-gallery-item"
+                     data-category="other">
+
+                    <img src="{% static 'image/award.jpg' %}"
+                         alt="Kashi Samman">
+
+                    <div class="gk-gallery-overlay">
+
+                        <div class="gk-gallery-overlay-content">
+
+                            <span>Other</span>
+
+                            <h3>काशी में सम्मान</h3>
+
+                            <button
+                                class="gk-gallery-view"
+                                data-image="{% static 'image/award.jpg' %}">
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="gk-gallery-item"
+                     data-category="other">
+
+                    <img src="{% static 'image/interna.jpg' %}"
+                         alt="Guruji International Yatra">
+
+                    <div class="gk-gallery-overlay">
+
+                        <div class="gk-gallery-overlay-content">
+
+                            <span>Other</span>
+
+                            <h3>गुरुजी की इंटरनेशनल यात्रा</h3>
+
+                            <button
+                                class="gk-gallery-view"
+                                data-image="{% static 'image/interna.jpg' %}">
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         LIGHTBOX
+    ========================================== -->
+
+    <div class="gk-gallery-lightbox"
+         id="gkGalleryLightbox">
+
+        <button class="gk-gallery-close"
+                id="gkGalleryClose">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <img
+            id="gkGalleryLargeImage"
+            src="{% static 'image/dadaguru.jpg' %}"
+            alt="Gallery Preview">
+
+    </div>
+
+
+    <!-- =========================================
+         END MESSAGE
+    ========================================== -->
+
+    <section class="gk-gallery-ending">
+
+        <div class="gk-gallery-ending-om">
+            ॐ
+        </div>
+
+        <div class="gk-gallery-ending-line"></div>
+
+        <h2>
+            आस्था • परंपरा • <span>संस्कृति</span>
+        </h2>
+
+        <p>
+            गौरीशंकर ज्योतिष केंद्र
+        </p>
+
+    </section>
+
+</div>
+
+
+<!-- =========================================
+     GALLERY JAVASCRIPT
+========================================== -->
+
+<script>
+
+const gkGalleryTabs =
+    document.querySelectorAll(".gk-gallery-tab");
+
+const gkGalleryItems =
+    document.querySelectorAll(".gk-gallery-item");
+
+
+gkGalleryTabs.forEach(function(tab) {
+
+    tab.addEventListener("click", function() {
+
+        gkGalleryTabs.forEach(function(item) {
+
+            item.classList.remove(
+                "gk-gallery-active"
+            );
+
+        });
+
+
+        this.classList.add(
+            "gk-gallery-active"
+        );
+
+
+        const selectedCategory =
+            this.getAttribute("data-filter");
+
+
+        gkGalleryItems.forEach(function(item) {
+
+            const itemCategory =
+                item.getAttribute("data-category");
+
+
+            if (
+                selectedCategory === "all" ||
+                selectedCategory === itemCategory
+            ) {
+
+                item.classList.remove(
+                    "gk-gallery-hidden"
+                );
+
+                setTimeout(function() {
+
+                    item.classList.add(
+                        "gk-gallery-show"
+                    );
+
+                }, 20);
+
+            } else {
+
+                item.classList.remove(
+                    "gk-gallery-show"
+                );
+
+                item.classList.add(
+                    "gk-gallery-hidden"
+                );
+
+            }
+
+        });
+
+    });
+
+});
+
+
+/* =========================================
+   LIGHTBOX
+========================================= */
+
+const gkGalleryLightbox =
+    document.getElementById(
+        "gkGalleryLightbox"
+    );
+
+const gkGalleryLargeImage =
+    document.getElementById(
+        "gkGalleryLargeImage"
+    );
+
+const gkGalleryClose =
+    document.getElementById(
+        "gkGalleryClose"
+    );
+
+
+document.querySelectorAll(
+    ".gk-gallery-view"
+).forEach(function(button) {
+
+    button.addEventListener(
+        "click",
+        function(event) {
+
+            event.stopPropagation();
+
+            const imagePath =
+                this.getAttribute(
+                    "data-image"
+                );
+
+            gkGalleryLargeImage.src =
+                imagePath;
+
+            gkGalleryLightbox.classList.add(
+                "gk-gallery-lightbox-open"
+            );
+
+            document.body.style.overflow =
+                "hidden";
+
+        }
+    );
+
+});
+
+
+function closeGalleryLightbox() {
+
+    gkGalleryLightbox.classList.remove(
+        "gk-gallery-lightbox-open"
+    );
+
+    document.body.style.overflow =
+        "";
+
+}
+
+
+gkGalleryClose.addEventListener(
+    "click",
+    closeGalleryLightbox
+);
+
+
+gkGalleryLightbox.addEventListener(
+    "click",
+    function(event) {
+
+        if (
+            event.target ===
+            gkGalleryLightbox
+        ) {
+
+            closeGalleryLightbox();
+
+        }
+
+    }
+);
+
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Escape") {
+
+            closeGalleryLightbox();
+
+        }
+
+    }
+);
+
+</script>
+
+{% endblock %}
