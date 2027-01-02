@@ -233,6 +233,29 @@
                 </div>
 
 
+                {% if whatsapp_url %}
+
+                <div class="gk-contact-whatsapp-box"
+                     style="background: rgba(37,211,102,0.12); border: 1px solid rgba(37,211,102,0.5); border-radius: 12px; padding: 18px 20px; margin-bottom: 20px; text-align: center;">
+
+                    <p style="color: #25d366; font-weight: 600; margin-bottom: 12px;">
+                        आपकी जानकारी तैयार है! नीचे बटन दबाकर WhatsApp पर भेजें।
+                    </p>
+
+                    <a
+                        href="{{ whatsapp_url }}"
+                        target="_blank"
+                        class="gk-contact-submit"
+                        style="display: inline-block; text-decoration: none; background: #25d366; color: #fff; padding: 12px 28px; border-radius: 8px; font-weight: 700;"
+                    >
+                        WhatsApp पर भेजें
+                    </a>
+
+                </div>
+
+                {% endif %}
+
+
                 <form
                     class="gk-contact-form"
                     method="POST"
