@@ -84,7 +84,7 @@
     transform: translateY(0);
 }
 
-/* Browser autofill: keep text white on dark inputs */
+/* Browser autofill: keep dark background + white text on inputs */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
@@ -98,6 +98,7 @@ textarea:-webkit-autofill:focus,
 .form-select:-webkit-autofill:hover,
 .form-select:-webkit-autofill:focus {
     -webkit-text-fill-color: #ffffff !important;
+    -webkit-box-shadow: 0 0 0 1000px #1c1c1c inset !important;
     caret-color: #ffffff;
     transition: background-color 9999s ease-in-out 0s;
 }
