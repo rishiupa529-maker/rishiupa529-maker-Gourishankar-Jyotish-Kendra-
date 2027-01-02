@@ -22,17 +22,6 @@
                     {% endfor %}
                 {% endif %}
 
-                {% if whatsapp_url %}
-                    <div class="alert alert-success text-center" role="alert">
-                        <p class="mb-2 fw-bold">आपकी बुकिंग दर्ज हो गई है!</p>
-                        <a href="{{ whatsapp_url }}" target="_blank"
-                           class="btn fw-bold"
-                           style="background-color: #25d366; color: #fff; border-radius: 8px;">
-                            WhatsApp पर भेजें
-                        </a>
-                    </div>
-                {% endif %}
-
                 <form method="POST">
                     {% csrf_token %}
 
