@@ -1,41 +1,144 @@
 /* static/css/booking.css */
 
-/* Booking Card Glow & Border */
-.booking-card {
-    background-color: #121212;
+/* =========================================
+   BOOKING PAGE
+========================================= */
+
+.gk-booking-page {
+    background: #0d0d0d;
+    min-height: 100vh;
+    padding-bottom: 80px;
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.gk-booking-hero {
+    text-align: center;
+    padding: 90px 20px 50px;
+    position: relative;
+}
+
+.gk-booking-om {
+    font-size: 3rem;
+    color: #f4ce6a;
+    opacity: 0.85;
+    margin-bottom: 10px;
+}
+
+.gk-booking-small-title {
+    display: inline-block;
+    font-size: 0.8rem;
+    letter-spacing: 4px;
+    color: #f4ce6a;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.gk-booking-hero h1 {
+    font-family: 'Georgia', serif;
+    font-size: 2.6rem;
+    color: #f4ce6a;
+    margin-bottom: 10px;
+}
+
+.gk-booking-hero p {
+    color: #cccccc;
+    font-size: 1.05rem;
+    margin-bottom: 20px;
+}
+
+.gk-booking-line {
+    width: 90px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #f4ce6a, transparent);
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   FORM WRAPPER & CARD
+========================================= */
+
+.gk-booking-main {
+    padding: 20px 16px;
+}
+
+.gk-booking-wrapper {
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.gk-booking-card {
+    background-color: #141414;
     border: 1px solid rgba(212, 175, 55, 0.35);
-    border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 15px rgba(212, 175, 55, 0.1);
+    border-radius: 16px;
+    padding: 40px 35px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 15px rgba(212, 175, 55, 0.08);
     transition: all 0.3s ease;
 }
 
-.booking-card:hover {
+.gk-booking-card:hover {
     border-color: rgba(212, 175, 55, 0.6);
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.8), 0 0 20px rgba(212, 175, 55, 0.2);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.8), 0 0 20px rgba(212, 175, 55, 0.18);
 }
 
-/* Form Headings */
-.booking-title {
+
+/* Form Heading */
+.gk-booking-form-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.gk-booking-form-heading span {
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    color: #f4ce6a;
+    text-transform: uppercase;
+}
+
+.gk-booking-form-heading h2 {
     color: #f4ce6a;
     font-family: 'Georgia', serif;
-    letter-spacing: 0.5px;
+    margin: 8px 0;
 }
 
-/* Input & Select Box Styling */
-.booking-card .form-control,
-.booking-card .form-select {
+.gk-booking-form-heading p {
+    color: #aaaaaa;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+
+/* Labels & Hint */
+.gk-booking-label {
+    color: #f4ce6a;
+    font-size: 0.9rem;
+}
+
+.gk-booking-hint {
+    color: #777777;
+    font-size: 0.8rem;
+}
+
+
+/* Input & Select Styling */
+.gk-booking-card .form-control,
+.gk-booking-card .form-select {
     background-color: #1c1c1c !important;
     color: #ffffff !important;
     border: 1px solid rgba(212, 175, 55, 0.3) !important;
     border-radius: 8px;
-    padding: 10px 14px;
+    padding: 11px 14px;
     font-size: 0.95rem;
     transition: all 0.3s ease;
+    width: 100%;
 }
 
-/* Input Focus Effects */
-.booking-card .form-control:focus,
-.booking-card .form-select:focus {
+.gk-booking-card .form-control:focus,
+.gk-booking-card .form-select:focus {
     background-color: #242424 !important;
     border-color: #f4ce6a !important;
     box-shadow: 0 0 8px rgba(244, 206, 106, 0.4) !important;
@@ -43,40 +146,54 @@
     outline: none !important;
 }
 
-/* Placeholder Text Color */
-.booking-card .form-control::placeholder {
-    color: #888888 !important;
+.gk-booking-card .form-control::placeholder {
+    color: #777777 !important;
 }
 
-/* Select Dropdown Option List Styling */
-.booking-card .form-select option {
+.gk-booking-card textarea.form-control {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Select Dropdown Options */
+.gk-booking-card .form-select option {
     background-color: #1c1c1c;
     color: #ffffff;
 }
 
-/* Date & Time Picker Icon Color (Gold tint) */
-.booking-card input[type="date"]::-webkit-calendar-picker-indicator,
-.booking-card input[type="time"]::-webkit-calendar-picker-indicator {
+/* Date & Time Picker Icon */
+.gk-booking-card input[type="date"]::-webkit-calendar-picker-indicator,
+.gk-booking-card input[type="time"]::-webkit-calendar-picker-indicator {
     filter: invert(0.8) sepia(1) saturate(5) hue-rotate(5deg);
     cursor: pointer;
 }
 
-/* Submit Button Hover Effects */
+/* Alert */
+.gk-booking-alert {
+    border-radius: 8px;
+}
+
+
+/* =========================================
+   SUBMIT BUTTON
+========================================= */
+
 .btn-gold {
     background-color: #f4ce6a;
     color: #000000;
     font-weight: 700;
     border: none;
     border-radius: 8px;
-    padding: 12px;
-    font-size: 1.1rem;
+    padding: 13px;
+    font-size: 1.05rem;
+    letter-spacing: 0.5px;
     transition: all 0.3s ease;
 }
 
 .btn-gold:hover {
     background-color: #ffd875;
     color: #000000;
-    box-shadow: 0 0 15px rgba(244, 206, 106, 0.5);
+    box-shadow: 0 0 18px rgba(244, 206, 106, 0.5);
     transform: translateY(-2px);
 }
 
@@ -84,7 +201,11 @@
     transform: translateY(0);
 }
 
-/* Browser autofill: keep dark background + white text on inputs */
+
+/* =========================================
+   AUTOFILL FIX (dark theme)
+========================================= */
+
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
@@ -101,4 +222,19 @@ textarea:-webkit-autofill:focus,
     -webkit-box-shadow: 0 0 0 1000px #1c1c1c inset !important;
     caret-color: #ffffff;
     transition: background-color 9999s ease-in-out 0s;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+    .gk-booking-hero h1 {
+        font-size: 2rem;
+    }
+
+    .gk-booking-card {
+        padding: 30px 20px;
+    }
 }
